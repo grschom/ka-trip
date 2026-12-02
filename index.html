@@ -76,7 +76,7 @@
         iconSize: now ? [22, 22] : [14, 14] });
       L.marker([p.lat, p.lon], { icon, zIndexOffset: now ? 1000 : 0 }).addTo(map)
         .bindPopup(`<b>${esc(day(p.date, { weekday: 'short', month: 'short', day: 'numeric' }))}</b>` +
-          `<br>Day ${tripDay(p)}${now ? ' · latest' : ''}`);
+          (now ? '<br>Latest check-in' : ''));
     });
 
     const bounds = L.latLngBounds(pts.map(p => [p.lat, p.lon]));
@@ -84,7 +84,7 @@
 
     const last = pts[pts.length - 1];
     document.getElementById('latest').innerHTML =
-      `<div class="when">Latest check-in · Day ${tripDay(last)}</div>` +
+      `<div class="when">Latest check-in</div>` +
       `<div class="msg">${esc(day(last.date, { weekday: 'long', month: 'long', day: 'numeric' }))}</div>`;
     if (trip.updated) {
       const u = new Date(trip.updated);
