@@ -18,7 +18,6 @@
   .bottom .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
     padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(128,128,128,.25); }
   .bottom h1 { margin: 0; font-size: 18px; }
-  .bottom .updated { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .bottom .when { color: var(--red); font-weight: 600; font-size: 13px; }
   .bottom .msg { margin-top: 2px; font-size: 17px; }
   .leaflet-control-attribution { font-size: 10px; }
@@ -38,7 +37,7 @@
 <body>
 <div id="map"></div>
 <div class="bottom">
-  <div class="head"><h1>K&amp;A Trip</h1><span class="updated" id="updated"></span></div>
+  <div class="head"><h1>K&amp;A Trip</h1></div>
   <div id="latest">Loading…</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -62,7 +61,6 @@
       .filter(p => isFinite(p.lat) && isFinite(p.lon) && isFinite(toDay(p.date)))
       .map((p, i) => ({ ...p, i })).sort((a, b) => toDay(a.date) - toDay(b.date) || a.i - b.i);
     if (!pts.length) { document.getElementById('latest').textContent = 'No updates yet.'; return; }
-    const tripDay = p => toDay(p.date) - toDay(pts[0].date) + 1;
 
     pts.forEach((p, i) => {
       if (i > 0) {
@@ -86,10 +84,6 @@
     document.getElementById('latest').innerHTML =
       `<div class="when">Latest check-in</div>` +
       `<div class="msg">${esc(day(last.date, { weekday: 'long', month: 'long', day: 'numeric' }))}</div>`;
-    if (trip.updated) {
-      const u = new Date(trip.updated);
-      if (!isNaN(u)) document.getElementById('updated').textContent = 'Updated ' + u.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    }
   }
 
   fetch('trip.json?t=' + Date.now(), { cache: 'no-store' })
